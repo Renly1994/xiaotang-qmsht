@@ -1,58 +1,39 @@
-<img src="icon.png" alt="虹桥和漕船游戏图标" width="96">
+# 清明上河图纸艺画卷
 
-# 汴京漫游 · 清明上河图
+![清明上河图纸艺画卷。展开汴京长卷，沿途经过郊野、码头、虹桥、河湾和街市。](docs/images/cover.webp)
 
-选一位行者，从城外郊野走到汴河码头，看漕船穿过虹桥，再进城逛街市。画里藏着 17 处互动和 12 枚朱印。收齐朱印，就能拿到自己的通关文牒。
+《清明上河图》里，最热闹的地方是虹桥。桥上的人探身往下看，桥下的船工正忙着放倒桅杆。这款可以离线玩的 3D 纸艺小游戏，把那一刻做成了一个能走进去的场景。你可以站在桥上等船过，也可以沿着汴河继续走，看看岸上还有谁在忙。
 
-**[下载桌面游戏（ZIP，含两首完整配乐）](https://github.com/Renly1994/bianjing-paperwalk/releases/latest/download/Bianjing-Paperwalk.zip)**
+**[下载桌面版 ZIP](https://github.com/Renly1994/xiaotang-qmsht/releases/latest/download/xiaotang-qmsht.zip)**　·　[查看发行版本](https://github.com/Renly1994/xiaotang-qmsht/releases)　·　[反馈问题](https://github.com/Renly1994/xiaotang-qmsht/issues)
 
-解压整个 ZIP，双击 `index.html`，用支持 WebGL 2 的新版 Edge、Chrome 或 Safari 打开。第一次进入会生成纸艺场景，进度条走完即可行走。下载后可离线玩。`music` 文件夹要和 HTML 放在一起。
+## 先选一个人入画
 
-## 给豆包的一句话
+拿折扇的书生、梳双丫髻的少女、穿蓝卫衣的男生、背帆布包的女生，四位行者都能走完整张地图。换个人再去找同一位船工或摊主，听听他们这次怎么答话。
 
-在豆包电脑版打开「工作任务」，选择「本地电脑」，复制下面这段。首次使用时，按豆包提示授权它保存游戏和创建桌面入口。
+![选角实机画面，四位纸片行者穿着不同年代的衣裳](docs/images/travelers.webp)
 
-> 请下载 https://github.com/Renly1994/bianjing-paperwalk/releases/latest/download/Bianjing-Paperwalk.zip ，完整解压并保留两首配乐。请按仓库说明在我桌面创建名为「汴京漫游」的游戏入口，用包里的虹桥图标。完成后检查入口可以打开游戏，告诉我保存位置。
+## 走上虹桥，看船怎样过桥
 
-## 桌面游戏图标
+从城外田埂出发，经过码头，就能走上木拱桥。站在桥中央按 **E**，船工会放倒桅杆，让漕船穿过桥孔。拖动画面可以换个角度看船头，滚动鼠标滚轮可以拉近。沿河播放的《汴河》，到了虹桥附近会切换为《虹桥》。
 
-- **Windows**：将游戏文件保存在当前用户的 `%LOCALAPPDATA%\Xiaotang\BianjingPaperwalk`。在桌面创建「汴京漫游」快捷方式，目标是游戏目录里的 `index.html`，在快捷方式属性里用「更改图标」选择同目录的 `icon.ico`。之后双击虹桥即可游玩。
-- **macOS**：把解压后的文件夹放进自己的「文稿」。在访达选中 `index.html`，选择「文件 → 制作替身」，将替身移到桌面并命名为「汴京漫游」。用「预览」打开 `icon.png`，全选并拷贝图像，再打开替身的「显示简介」，选中左上角小图标并粘贴。
+![虹桥实机画面，镜头从桥上方望向汴河，行者站在桥面上](docs/images/rainbow-bridge.webp)
 
-豆包在 Windows 上可以用系统的快捷方式接口完成这一步。完整解压到上述目录后，在 PowerShell 中运行：
+## 白天赶麻雀，入夜放一盏灯
 
-```powershell
-$gameDir = Join-Path $env:LOCALAPPDATA 'Xiaotang\BianjingPaperwalk'
-$gamePage = Join-Path $gameDir 'index.html'
-$gameIcon = Join-Path $gameDir 'icon.ico'
-foreach ($name in @('index.html', 'icon.ico', 'music\bianhe.m4a', 'music\hongqiao.m4a')) {
-    if (!(Test-Path -LiteralPath (Join-Path $gameDir $name) -PathType Leaf)) {
-        throw "请先完整解压游戏，缺少 $name"
-    }
-}
-$desktopDir = [Environment]::GetFolderPath('DesktopDirectory')
-$linkPath = Join-Path $desktopDir '汴京漫游.lnk'
-$shell = New-Object -ComObject WScript.Shell
-$link = $shell.CreateShortcut($linkPath)
-if ((Test-Path -LiteralPath $linkPath) -and ($link.TargetPath -ne $gamePage)) {
-    throw '桌面已有同名的其他快捷方式，请先选一个不同的名称。'
-}
-$link.TargetPath = $gamePage
-$link.WorkingDirectory = $gameDir
-$link.IconLocation = "$gameIcon,0"
-$link.Description = '走进清明上河图，收集十二枚朱印'
-$link.Save()
-```
+田里有农夫要赶麻雀，河湾的孩子想取下树上的风筝。进城后还能碰上迎亲队和舞狮的伙计。按 **N** 切到夜里，再去找街边的举灯人，一起松手，看孔明灯飘过屋檐。
 
-## 怎么玩
+![城门与街市的夜景实机画面，灯火照亮民居和街边的举灯人](docs/images/night-market.webp)
 
-| 操作 | 按键 |
-| --- | --- |
-| 行走 | WASD 或方向键 |
-| 跳跃 | 空格，可边走边跳 |
-| 与附近人物互动、继续对白 | E |
-| 打开或关闭长卷导览 | M |
-| 切换时辰 | N |
-| 切换行者 | C |
+## 在长卷上找路，集齐十二枚朱印
 
-背景音乐为《汴河》和《虹桥》。走到虹桥附近时配乐会切换，可在画面中关闭配乐。网页内保留了 Papercraft 和 Three.js 的第三方许可声明。
+按 **M** 摊开导览，能看见自己走到了原卷的哪一段。五站各有一段看画提示，点「显示线索」，可以找到附近还没拜访的人和遗漏的朱印。全卷共有 **17 处互动、12 枚朱印**，集齐朱印能拿到自己的通关文牒。
+
+![长卷导览实机画面，虹桥一站的位置、画作解说和寻访线索](docs/images/scroll-guide.webp)
+
+## 在电脑上打开
+
+完整解压下载包，双击 **清明上河图纸艺画卷.html**，用支持 WebGL 2 的浏览器打开。第一次进入会显示纸艺场景的生成进度。两首配乐都在包内，保持 `music` 文件夹与 HTML 同级即可离线游玩。
+
+| 行走 | 跳跃 | 交谈 | 长卷导览 | 切换昼夜 | 更换行者 |
+| --- | --- | --- | --- | --- | --- |
+| WASD 或方向键 | 空格，可边走边跳 | E | M | N | C |
